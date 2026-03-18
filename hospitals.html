@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Beds - SmartResQ</title>
+    <link rel="stylesheet" href="FRONTENDD/style.css">
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>🚑 SmartResQ</h1>
+        <p class="subtitle">Hospital Status</p>
+    </header>
+
+    <div class="card">
+        <button onclick="loadHospitals()" class="btn-primary">Check Hospitals</button>
+        <div id="hospitalLoading" class="loading hidden"></div>
+        <div id="hospitalError" class="error-message hidden"></div>
+        <div id="hospitalList" class="list-container"></div>
+    </div>
+
+    <div class="navigation">
+        <a href="route.html" class="btn-primary">Next: Shortest Path</a>
+        <a href="ambulances.html" class="btn-primary">Back to Ambulances</a>
+        <a href="index.html" class="btn-primary">Home</a>
+    </div>
+
+    <footer class="footer">
+        <p>SmartResQ - Emergency Response System</p>
+    </footer>
+</div>
+
+<script src="FRONTENDD/script.js"></script>
+</body>
+</html>

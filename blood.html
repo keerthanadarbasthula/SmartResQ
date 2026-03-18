@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Blood Search - SmartResQ</title>
+    <link rel="stylesheet" href="FRONTENDD/style.css">
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>🚑 SmartResQ</h1>
+        <p class="subtitle">Emergency Blood Availability - Nizamabad</p>
+    </header>
+
+    <div class="card">
+        <h2>Search Blood in Nizamabad Blood Banks</h2>
+        <div class="route-form">
+            <label for="bloodGroup">Select Required Blood Group:</label>
+            <select id="bloodGroup" class="input-field">
+                <option value="">Any Group</option>
+                <option value="A+">A+</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B-">B-</option>
+                <option value="O+">O+</option>
+                <option value="O-">O-</option>
+                <option value="AB+">AB+</option>
+                <option value="AB-">AB-</option>
+            </select>
+            <button onclick="loadBloodBanks()" class="btn-primary">Search Blood</button>
+        </div>
+        <div id="bloodLoading" class="loading hidden"></div>
+        <div id="bloodError" class="error-message hidden"></div>
+        <div id="bloodList" class="list-container"></div>
+    </div>
+
+    <div class="navigation">
+        <a href="ambulances.html" class="btn-primary">Ambulances</a>
+        <a href="hospitals.html" class="btn-primary">Hospitals</a>
+        <a href="index.html" class="btn-primary">Home</a>
+    </div>
+
+    <footer class="footer">
+        <p>SmartResQ - Emergency Response System</p>
+    </footer>
+</div>
+
+<script src="FRONTENDD/script.js"></script>
+</body>
+</html>

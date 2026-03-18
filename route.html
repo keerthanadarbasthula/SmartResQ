@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Planner - SmartResQ</title>
+    <link rel="stylesheet" href="FRONTENDD/style.css">
+    <style>
+        .hospital-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .stat-box {
+            text-align: center;
+            padding: 15px;
+            border-radius: 6px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        .stat-count {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .govt-hospital { background: #e8f5e9; color: #2e7d32; }
+        .private-hospital { background: #f3e5f5; color: #6a1b9a; }
+        .traffic-indicator {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .traffic-clear { background: #4caf50; color: white; }
+        .traffic-moderate { background: #ff9800; color: white; }
+        .traffic-congested { background: #f44336; color: white; }
+        .hospital-option {
+            padding: 2px 0;
+            font-size: 12px;
+        }
+        .govt { color: #2e7d32; font-weight: bold; }
+        .private { color: #6a1b9a; }
+        .area-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin: 10px 0;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        .area-item {
+            padding: 8px;
+            background: white;
+            border-left: 4px solid #3498db;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <header>
+        <h1>🚑 SmartResQ</h1>
+        <p class="subtitle">Shortest Path & Hospital Route Finder</p>
+    </header>
+
+    <!-- Hospital Statistics Card -->
+    <div class="card">
+        <h2>Hospital Distribution - Nizamabad District</h2>
+        <div class="hospital-stats">
+            <div class="stat-box govt-hospital">
+                <div class="stat-label">Government Hospitals</div>
+                <div class="stat-count" id="govtHospitalCount">0</div>
+            </div>
+            <div class="stat-box private-hospital">
+                <div class="stat-label">Private Hospitals</div>
+                <div class="stat-count" id="privateHospitalCount">0</div>
+            </div>
+        </div>
+        <h3>Government Hospitals (Priority Route)</h3>
+        <div id="govtHospitalsList" class="area-list"></div>
+        <h3>Private Hospitals</h3>
+        <div id="privateHospitalsList" class="area-list"></div>
+    </div>
+
+    <!-- Route Planner Card -->
+    <div class="card">
+        <h2>Route Planner - Nizamabad District</h2>
+        <div class="route-form">
+            <label for="startLocation">Start Location (Area/Locality):</label>
+            <select id="startLocation" class="input-field">
+                <option value="">-- Select Start Location --</option>
+            </select>
+            
+            <label for="hospitalPreference">Route Preference:</label>
+            <select id="hospitalPreference" class="input-field">
+                <option value="govt">Prefer Government Hospitals (Shortest Route)</option>
+                <option value="private">Prefer Private Hospitals</option>
+                <option value="nearest">Nearest Hospital</option>
+            </select>
+            
+            <label for="endLocation">End Location (Hospital):</label>
+            <select id="endLocation" class="input-field">
+                <option value="">-- Select End Location --</option>
+            </select>
+            <button onclick="calculateRoute()" class="btn-primary">Find Shortest Route</button>
+        </div>
+        <div id="routeLoading" class="loading hidden"></div>
+        <div id="routeError" class="error-message hidden"></div>
+        <div id="routeResult" class="route-info hidden">
+            <div class="route-details">
+                <div class="route-item">
+                    <span class="label">Starting From:</span>
+                    <span id="startLocationName" class="value">-</span>
+                </div>
+                <div class="route-item">
+                    <span class="label">Destination Hospital:</span>
+                    <span id="destHospitalName" class="value">-</span>
+                </div>
+                <div class="route-item">
+                    <span class="label">Route Distance:</span>
+                    <span id="routeDistance" class="value">-</span>
+                </div>
+                <div class="route-item">
+                    <span class="label">Estimated Time:</span>
+                    <span id="routeTime" class="value">-</span>
+                </div>
+                <div class="route-item">
+                    <span class="label">Traffic Status:</span>
+                    <span id="trafficStatus" class="value">-</span>
+                </div>
+                <div class="route-item">
+                    <span class="label">Ambulance Status:</span>
+                    <span id="ambulanceStatus" class="value">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single demo Google Map (normal embed) -->
+    <div class="card" style="margin-top: 16px;">
+        <h2>Nizamabad Map</h2>
+        <div class="map-container">
+            <iframe
+                title="SmartResQ Nizamabad Map"
+                src="https://maps.google.com/maps?q=Nizamabad%2C%20Telangana&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="280"
+                style="border:0; border-radius: 8px;"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+        <p class="subtitle" style="margin-top:10px;">
+            Traffic color indication:
+            <span class="traffic-indicator traffic-clear">CLEAR</span>
+            <span class="traffic-indicator traffic-moderate">MODERATE</span>
+            <span class="traffic-indicator traffic-congested">CONGESTED</span>
+        </p>
+    </div>
+
+    <div class="navigation">
+        <a href="index.html" class="btn-primary">Home</a>
+        <a href="hospitals.html" class="btn-primary">Back to Hospitals</a>
+    </div>
+
+    <footer class="footer">
+        <p>SmartResQ - Emergency Response System | Real-time Route Optimization with Traffic Analysis</p>
+    </footer>
+</div>
+
+<script src="FRONTENDD/route-planner.js"></script>
+<script src="FRONTENDD/script.js"></script>
+</body>
+</html>
